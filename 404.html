@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s-gjklr.work</title>
+<meta name="robots" content="noindex, nofollow">
+<noscript><meta http-equiv="refresh" content="0; url=https://s-gjklr.work/"></noscript>
+<script>
+(function () {
+  var m = location.pathname.match(/^\/Shipeng_CV(?:\/(.*))?$/i);
+  if (!m) return;
+  var page = (m[1] || "").replace(/^index(\.html)?$/, "").replace(/^works$/, "works.html");
+  var q = new URLSearchParams(location.search), v = q.get("v") || "", me = q.get("me");
+  if (!page && /^[a-z]{2}$/i.test(v)) { page = v.toLowerCase() + "/"; q.delete("v"); }
+  try {
+    if (/^$|\/$|\.html$/.test(page) && page !== "404.html") {
+      if (me !== "0" && (localStorage.getItem("cv-me") === "1" || localStorage.getItem("cv-mode") === "full")) q.set("me", "1");
+      localStorage.removeItem("cv-me");
+      localStorage.removeItem("cv-mode");
+    }
+  } catch (e) {}
+  q = q.toString();
+  location.replace("https://s-gjklr.work/cv/" + page + (q && "?" + q) + location.hash);
+})();
+</script>
+<style>body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; color: #141414; } a { color: inherit; }</style>
+</head>
+<body>
+<noscript><a href="https://s-gjklr.work/">s-gjklr.work</a></noscript>
+</body>
+</html>
